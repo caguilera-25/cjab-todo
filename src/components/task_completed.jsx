@@ -1,6 +1,5 @@
 import Tarea from "./task";
 function TaskCompleted(arg) {
-
     return (
         <div>
             <h2>Tareas completadas!</h2>

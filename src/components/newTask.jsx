@@ -1,19 +1,14 @@
-import { useState } from 'react';
+
+import FormEdit from './formEdit';
+
 
 function NewTask(args) {
-
-    const [texto, setTexto] = useState("");
-
     return (
-        <div>
-            <input type="text" value={texto} onChange={(e) => setTexto(e.target.value)} />
-            <button onClick={() => {
-                args.onAdd(texto);
-                setTexto("");
-            }}>
-                Agregar tarea
-            </button>
-        </div>
+        <FormEdit
+            inicial={""}
+            textoBoton="Guardar"
+            onGuardar={args.onAdd}
+        />
     )
 }
 export default NewTask;

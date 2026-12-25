@@ -8,9 +8,13 @@
 
 body {
   font-family: "MiFuente", system-ui, -apple-system, sans-serif;
+  color: white;
   box-sizing: border-box;
   margin: 30px auto;
   max-width: 600px;
+  background: #28673f;
+  background-image: url("./assets/fondo.jpg");
+  background-size: cover;
 }
 
 task_list {
@@ -18,4 +22,8 @@ task_list {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+}
+
+error {
+  background:#9f0b13;
 }
