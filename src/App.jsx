@@ -16,7 +16,8 @@ function App() {
 const { tareas, tareasCom, setTareas, addTask, cargando, error ,eraseTask, editTask, cambiarEstado } = useTareas();
 const { contactos,errorU,cargandoU } = useContacts();
     return(
-        <div>
+        <div className='DivGeneral'>
+            <h1 className='header-barra'>Lista de tareas</h1>
             <Routes>
                 <Route path="/" element={<Tasklist  tareas={tareas} tareasCom={tareasCom}  cargando={cargando} error={error} onChangeState={cambiarEstado} onDelete={eraseTask} setTareas={setTareas}/>}/>
                 <Route path="/tareas/nueva" element={<NewTask  onAdd={addTask}  tareas={tareas}/>}/>

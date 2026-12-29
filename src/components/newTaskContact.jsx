@@ -4,7 +4,7 @@ import FormEdit from "./formEdit";
 
 function NuevaTareaContacto() {
   const { id } = useParams();   
-  const contactId = Number(id);          
+  const contactId = Number(id);             
   const navigate = useNavigate();
   const { addTask } = useTareas(contactId);
 

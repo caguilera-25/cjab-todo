@@ -1,22 +1,21 @@
 import Tarea from "./task";
 import TaskCompleted from "./task_completed";
-import { useNavigate } from "react-router-dom";
 
 import { Link } from "react-router-dom";
 
 function Tasklist(args){
-    const navigate=useNavigate();
     if (args.cargando) return <p>Cargando lista de tareas...</p>;
     if (args.error) return <p className="error">{args.error}</p>;
-    return (
-        <div>
-            <h2>Lista de tareas</h2>
-            <button onClick={() => navigate("/contactos")}>Contactos</button>
-            <Link to={"/tareas/nueva"}>
+    return (<>
+        <div className='DivGeneral'>
+            <span>
+            <h2 className="header">Pendientes</h2>
+            {/*<button onClick={() => navigate("/contactos")}>Contactos</button>*/}
+            <Link className="" to={"/tareas/nueva"}>
                 Agregar tarea
-            </Link>
+            </Link></span>
             {args.tareas.length === 0 && <p>Felicidades! No hay tareas</p>}
-            <ul>
+            <ul className="lista-tareas">
                 {args.tareas.filter((t) => !t.hecha).map((tarea) => <li key={tarea.id} className={"task_list"}>  
                 <label>
                 <span>
@@ -26,8 +25,11 @@ function Tasklist(args){
                 </li>
                   )}
             </ul>     
+            </div>
+            <div className='DivGeneral'>
         <TaskCompleted tareas={args.tareasCom}  onErase={args.onDelete} onChangeState={args.onChangeState} />
         </div>
+        </>
     )
 }
 export default Tasklist;

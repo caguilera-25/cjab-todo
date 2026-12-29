@@ -4,7 +4,7 @@ import { listar, crear, borrar, actualizar} from "../api/tareas";
 export function useTareas() {
   const [tareas, setTareas] = useState([]);
   const tareasCom = tareas.filter((t) => t.hecha);
-  const [cargando, setCargando] = useState(true);   // empieza en true: arranca cargando
+  const [cargando, setCargando] = useState(true);   
   const [error, setError] = useState(null);  
 
   useEffect(() => {

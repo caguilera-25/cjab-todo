@@ -30,7 +30,7 @@ function FormEdit({ inicial = "", onGuardar, textoBoton = "Guardar" }){
                     if (error) setError("");
                 }}
             />
-            <button type='submit'>
+            <button className="btn-chico" type='submit'>
                 {textoBoton} 
             </button>
             {error && <p className="error">{error}</p>}

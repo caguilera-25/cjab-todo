@@ -11,7 +11,7 @@ function Clock() {
     return () => clearInterval(timer);
     }, []);
 
-    return <p>Hora actual: {hour.toLocaleTimeString()}</p>
+    return <p className="footer-hora">Hora actual: {hour.toLocaleTimeString()}</p>
 };
 
 export default Clock;

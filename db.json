@@ -21,6 +21,17 @@
       "email": "nole_goat24@gmail.com"
     }
   ],
-  "tareas": [],
+  "tareas": [
+    {
+      "id": "DyYkOzQ1744",
+      "texto": "Presentar mi Proyecto",
+      "hecha": false
+    },
+    {
+      "id": "WP9IpYnxAw8",
+      "texto": "Bailar",
+      "hecha": true
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

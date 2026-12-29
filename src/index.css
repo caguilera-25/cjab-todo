@@ -1,4 +1,4 @@
-@font-face {
+/*@font-face {
   font-family: "MiFuente";
   src: url("./assets/fonts/Minecraft.ttf") format("truetype");
   font-weight: 400;
@@ -26,4 +26,383 @@ task_list {
 
 error {
   background:#9f0b13;
+}*/
+/* 1. Reset básico y paleta de colores */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --radius: 12px;
+  --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* 2. Lienzo general y tarjeta centrada */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
+  line-height: 1.5;
+}
+
+#root {
+  width: 100%;
+  max-width: 540px;
+}
+
+.app {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+}
+
+.app-header {
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-subtitle {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-top: 0.25rem;
+}
+
+/* 3. Formulario (input + botón) */
+.tarea-form {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.tarea-input {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.tarea-input:focus {
+  background-color: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.btn {
+  padding: 0.7rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+/* 4. Lista de tareas y estados */
+.tarea-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tarea-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.tarea-item:hover {
+  border-color: #cbd5e1;
+}
+
+.tarea-item input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.tarea-texto {
+  flex: 1;
+  font-size: 0.98rem;
+  word-break: break-word;
+}
+
+.tarea-item.hecha {
+  background-color: #f8fafc;
+}
+
+.tarea-item.hecha .tarea-texto {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.btn-borrar {
+  background: transparent;
+  color: var(--muted);
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.btn-borrar:hover {
+  color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+.estado-vacio {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 1.5rem 0.5rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+/* Ajuste limpio en pantallas pequeñas */
+@media (max-width: 480px) {
+  .app {
+    padding: 1.25rem;
+  }
+
+  .tarea-form {
+    flex-direction: column;
+  }
+}
+.DivGeneral {
+  background-color: #c6c6c6;
+  border: 3px solid #1e1e1e;
+  border-radius: 0;
+  box-shadow:
+    inset 3px 3px 0 #ffffff,
+    inset -3px -3px 0 #555555,
+    0 8px 0 rgba(0, 0, 0, 0.25);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+/* Barra superior: título + botones */
+.header-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.header-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Botones y enlaces con aspecto de botón (sirve para <button> y <Link>) */
+.btn-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-primario {
+  background-color: var(--primary, #4f46e5);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: var(--primary-hover, #4338ca);
+}
+
+.btn-secundario {
+  background-color: #f8fafc;
+  color: var(--text, #1e293b);
+  border-color: var(--border, #e2e8f0);
+}
+
+.btn-secundario:hover {
+  background-color: #e2e8f0;
+}
+
+/* Lista y fila de cada tarea */
+.lista-tareas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tarea-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background-color: #f8fafc;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+}
+
+.tarea-principal {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1;
+  min-width: 0; /* evita que textos largos rompan el flex */
+}
+
+.tarea-principal input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary, #4f46e5);
+  cursor: pointer;
+}
+
+.tarea-titulo {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text, #1e293b);
+  word-break: break-word;
+}
+
+.tarea-id {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted, #64748b);
+}
+
+/* Grupo de acciones a la derecha */
+.tarea-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.btn-chico {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 6px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted, #64748b);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-chico:hover {
+  background-color: #e2e8f0;
+  color: var(--text, #1e293b);
+}
+
+.btn-chico.peligro:hover {
+  background-color: var(--danger-bg, #fef2f2);
+  color: var(--danger, #ef4444);
+}
+
+/* Estado vacío y reloj inferior */
+.estado-vacio {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted, #64748b);
+  border: 1px dashed var(--border, #e2e8f0);
+  border-radius: 10px;
+}
+
+.footer-hora {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border, #e2e8f0);
+  font-size: 0.82rem;
+  color: var(--muted, #64748b);
+  text-align: right;
+}
+.btn-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.05rem;
+  font-family: "Pixelify Sans", monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.55);
+  border: 2px solid #1e1e1e;
+  border-radius: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: transform 0.08s, background-color 0.08s;
 }
