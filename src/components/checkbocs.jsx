@@ -3,7 +3,7 @@ function Checkbocs(arg) {
         <>
         <input
             type="checkbox"
-            checked={arg.hecha}
+            checked={!!arg.hecha}
             onChange={() => arg.onToggle(arg.id)}
             />
             </>

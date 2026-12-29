@@ -12,7 +12,6 @@ function FormEdit({ inicial = "", onGuardar, textoBoton = "Guardar" }){
         if(!limpio)
             return setError("Es obligatorio");
         if(limpio.length > 100){
-            setTexto("");
             return setError("Máximo 100 caracteres")}
         setError("");
         onGuardar(limpio);

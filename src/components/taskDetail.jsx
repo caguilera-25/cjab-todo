@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 function TaskDetail(args){
-    const { id } = useParams();                      
-    const tarea = args.tareas.find((t) => t.id === Number(id)); 
+    const { id } = useParams();
+    const tarea = args.tareas.find((t) => String(t.id) === String(id));
     return(
         <>
         <h1>Detalles de la tarea:</h1>

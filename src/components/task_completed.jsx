@@ -10,7 +10,7 @@ function TaskCompleted(arg) {
                     textDecoration:'line-through',
                     opacity: tarea.hecha ? 0.5 : 1
                     }}>
-                    <Tarea numero={tarea.id} texto={tarea.texto} onErase={() => arg.onErase(tarea.id)} /> </span>
+                    <Tarea numero={tarea.id} hecha={tarea.hecha} texto={tarea.texto} onErase={() => arg.onErase(tarea.id)} onChangeState={arg.onChangeState}/> </span>
                 </li>)}
             </ul>
         </div>

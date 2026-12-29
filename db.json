@@ -1,0 +1,26 @@
+{
+  "contacts": [
+    {
+      "id": "1",
+      "name": "Cristiano Ronaldo",
+      "email": "cr7_5bDo@gmail.com"
+    },
+    {
+      "id": "2",
+      "name": "Julio Dos Santos",
+      "email": "JDS10_CCP@gmail.com"
+    },
+    {
+      "id": "3",
+      "name": "Monkey D. Luffy",
+      "email": "king_pirate1015@gmail.com"
+    },
+    {
+      "id": "4",
+      "name": "Novak Djokovic",
+      "email": "nole_goat24@gmail.com"
+    }
+  ],
+  "tareas": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}
