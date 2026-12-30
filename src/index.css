@@ -233,6 +233,33 @@ body {
     0 8px 0 rgba(0, 0, 0, 0.25);
   padding: 1.5rem;
   margin-bottom: 1.25rem;
+  
+}
+.Encabezao{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+.btn-verde-claro {
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 /* Barra superior: título + botones */
 .header-barra {
@@ -242,6 +269,22 @@ body {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-bottom: 1.25rem;
+}
+.btn-verde {
+  display: inline-block;
+  background-color: #15803d;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin: 10px 0 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .header-acciones {

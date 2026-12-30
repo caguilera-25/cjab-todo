@@ -1,7 +1,12 @@
 import { api } from "./clientes";
 
-export const listar = () => 
-    api.get("/tareas").then(r => r.data);
+export const listar = (hecha) => {
+    const params = {};
+    if (hecha !== undefined && hecha !== null) {
+        params.hecha = hecha;
+    }
+    return api.get("/tareas", { params }).then(r => r.data);
+};
 export const crear = (id,texto) =>
     api.post("/tareas",{ id, texto, hecha:false}).then(r => r.data);
 export const actualizar = (id,cambios) =>

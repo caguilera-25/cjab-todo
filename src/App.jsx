@@ -10,16 +10,22 @@ import ContactList from './components/contactList.jsx';
 import ContactDetail from './components/contactDeta.jsx';
 import { useTareas } from './hooks/useTareas.js';
 import { useContacts } from './hooks/useContacts.js';
-
+import { Link } from 'react-router-dom';
 
 function App() {
-const { tareas, tareasCom, setTareas, addTask, cargando, error ,eraseTask, editTask, cambiarEstado } = useTareas();
+const { tareas, tareasCom, setTareas, addTask, cargando, error ,eraseTask,filtro, editTask, cambiarEstado, cambiarFiltro } = useTareas();
 const { contactos,errorU,cargandoU } = useContacts();
     return(
         <div className='DivGeneral'>
-            <h1 className='header-barra'>Lista de tareas</h1>
+            <div className='Encabezao'><h1 className='header-barra'>Lista de tareas</h1>
+            <Link className="btn-verde" to={"/tareas/nueva"}>
+                Agregar tarea
+            </Link>
+            <button className="btn-verde-claro" onClick={() => cambiarFiltro(true)}>Hechas</button>
+            <button className="btn-verde-claro" onClick={() => cambiarFiltro(false)}>Pendientes</button>
+            </div>
             <Routes>
-                <Route path="/" element={<Tasklist  tareas={tareas} tareasCom={tareasCom}  cargando={cargando} error={error} onChangeState={cambiarEstado} onDelete={eraseTask} setTareas={setTareas}/>}/>
+                <Route path="/" element={<Tasklist  tareas={tareas} tareasCom={tareasCom} filtro={filtro} cargando={cargando} error={error} onChangeState={cambiarEstado} onDelete={eraseTask} setTareas={setTareas}/>}/>
                 <Route path="/tareas/nueva" element={<NewTask  onAdd={addTask}  tareas={tareas}/>}/>
                 <Route path="/tareas/:id" element={<TaskDetail tareas={tareas} />}/>
                 <Route path="/tareas/:id/editar" element={<Edit onEdit={editTask}  tareas={tareas}/>}/>

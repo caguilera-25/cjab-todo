@@ -3,16 +3,27 @@ import { listar, crear, borrar, actualizar} from "../api/tareas";
 
 export function useTareas() {
   const [tareas, setTareas] = useState([]);
+  const [filtro,setFiltro] = useState(null);
   const tareasCom = tareas.filter((t) => t.hecha);
   const [cargando, setCargando] = useState(true);   
   const [error, setError] = useState(null);  
 
   useEffect(() => {
-    listar()
-      .then((data) => setTareas(data))
-      .catch(() => setError("No se pudieron cargar las tareas"))
-      .finally(() => setCargando(false)); 
-  }, []);
+  listar(filtro)
+    .then((data) => {
+      setTareas(data);
+      setError(null);
+    })
+    .catch(() => setError("No se pudieron cargar las tareas"))
+    .finally(() => setCargando(false));
+  }, [filtro]);
+
+  const cambiarFiltro = (nuevoFiltro) => {
+    if (nuevoFiltro === filtro) return;
+    setCargando(true);
+    setError(null);
+    setFiltro(nuevoFiltro);
+  };
 
   const addTask = (text) => 
     crear(String(Date.now()), text)
@@ -35,12 +46,21 @@ export function useTareas() {
   };
 
   const cambiarEstado = (id) => {
-    const tarea = tareas.find((t) => t.id === id);
-    if (!tarea) return;
-    actualizar(id, { hecha: !tarea.hecha })
-      .then(() => setTareas((prev) => prev.map((t) => (t.id === id ? { ...t, hecha: !t.hecha } : t))))
-      .catch(() => setError("No se pudo cambiar el estado de la tarea."));
-  };
+  const tarea = tareas.find((t) => t.id === id);
+  if (!tarea) return;
 
-  return { tareas, tareasCom, cargando, error, setTareas, addTask, eraseTask, editTask, cambiarEstado };
+  const nuevoEstado = !tarea.hecha;
+
+  actualizar(id, { hecha: nuevoEstado })
+    .then(() =>
+      setTareas((prev) =>
+        filtro === null
+          ? prev.map((t) => (t.id === id ? { ...t, hecha: nuevoEstado } : t))
+          : prev.filter((t) => t.id !== id)
+      )
+    )
+    .catch(() => setError("No se pudo cambiar el estado de la tarea."));
+};
+
+  return { tareas, tareasCom,cambiarFiltro, filtro,cargando, error, setTareas, addTask, eraseTask, editTask, cambiarEstado };
 }
